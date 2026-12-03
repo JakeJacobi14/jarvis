@@ -2,6 +2,18 @@
 
 Local voice assistant pipeline over MQTT: wake word → STT → LLM brain → TTS.
 
+## Operator interface (control panel)
+
+A web-based remote operator panel for the headless Jarvis box: live system
+state, service health, command injection (typed or spoken), audit trail.
+
+| | |
+|---|---|
+| Overview, security model, monitoring, API | [`services/control/README.md`](services/control/README.md) |
+| Frontend (PWA) | [`services/control/web/`](services/control/web/) — `index.html`, `app.css`, `visor.js`, `avatar.html` |
+| Backend | [`services/control/server.py`](services/control/server.py), [`security.py`](services/control/security.py), [`observability.py`](services/control/observability.py) |
+| Tests | [`services/control/test_server.py`](services/control/test_server.py) |
+
 ## Build progress
 
 - ✅ Step 1: MQTT broker + smoke test
