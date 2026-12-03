@@ -62,7 +62,7 @@ cp .env.example .env
 | `WLED_HOST` | — | RGB strip IP, e.g. `192.168.1.50` |
 | `HA_URL` / `HA_TOKEN` / `HA_LIGHT_ENTITY` | — | Home Assistant lights if not using WLED |
 | `JARVIS_CONTROL_PORT` | `8740` | phone panel + avatar |
-| `JARVIS_CONTROL_PIN` | — | optional PIN for the panel |
+| `JARVIS_CONTROL_PIN` | — | **required** when the panel listens on the LAN |
 | `JARVIS_CONTROL_TLS` | `1` | https on by default so the hold-to-speak mic works |
 | `JARVIS_CLIP_ENABLED` | `1` | rolling dashcam buffer for `clip that` |
 | `JARVIS_CLIP_SECONDS` | `30` | default clip length |
@@ -186,7 +186,9 @@ The box does not need a monitor. The control panel binds to the LAN:
 
 On your phone, open `https://<pc-ip>:8740` (accept the self-signed cert warning once). `http://` on the same port redirects there. Start / Stop the voice stack, take a photo, save a clip, read the live transcript, watch the timing log. `/avatar` is a full-screen talking visor — drop `idle.png` + `talk.png` into `services/control/web/character/` to use your own 2D model (mouth-open vs idle). Add the URL to the home screen for a standalone “app”.
 
-Optional PIN: `JARVIS_CONTROL_PIN` in `.env`. Keep it on the apartment LAN; do not port-forward it.
+Set `JARVIS_CONTROL_PIN` in `.env` — the panel refuses to listen on a LAN address without one. Keep it on the home LAN; do not port-forward it.
+
+Security model, audit log, health endpoints and API reference: [`services/control/README.md`](services/control/README.md).
 
 #### Live transcript
 
