@@ -84,6 +84,11 @@
       <div class="sub" style="margin-bottom:8px">Timing log</div>
       <div class="log" id="log">Waiting…</div>
     </div>
+
+    <div class="card">
+      <div class="sub" style="margin-bottom:8px">Operator audit</div>
+      <div class="log" id="audit">Waiting…</div>
+    </div>
   </div>
   <script src="/visor.js?v=2"></script>
   <script>
@@ -142,6 +147,7 @@
       const items = [
         ["voice", data.voice],
         ["broker", data.broker],
+        ["link", data.mqtt],
         ["brain", services.brain],
         ["tts", services.tts],
         ["stt", services.stt],
@@ -231,6 +237,17 @@
         $("log").scrollTop = $("log").scrollHeight;
       } catch (_) {}
       try { renderClips((await api("/api/clips")).clips); } catch (_) {}
+      try { renderAudit((await api("/api/audit")).events); } catch (_) {}
+    }
+
+    function renderAudit(events) {
+      const lines = (events || []).slice(-15).reverse().map((e) => {
+        const when = (e.ts || "").slice(11, 19);
+        const what = e.text ? `${e.action} "${e.text}"` : e.action;
+        const extra = e.detail && !e.ok ? ` (${e.detail})` : "";
+        return `${when}  ${e.ok ? "OK  " : "FAIL"}  ${e.client}  ${what}${extra}`;
+      });
+      $("audit").textContent = lines.join("\n") || "No operator actions yet.";
     }
 
     $("unlock").onclick = async () => {
